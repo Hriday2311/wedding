@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hriday &amp; Rajreeni</title>
+<meta name="description" content="Wedding Reception · Sunday, 31 January 2027 · 2 PM – 10 PM · Bimala Bibah Bhawan, Guwahati">
+<meta property="og:title" content="Hriday & Rajreeni · Wedding Reception">
+<meta property="og:description" content="Sunday, 31 January 2027 · 2–10 PM · Bimala Bibah Bhawan, Guwahati. Open to save the date.">
+<meta property="og:image" content="https://hriday2311.github.io/hriday-rajreeni/og.jpg">
+<meta property="og:url" content="https://hriday2311.github.io/hriday-rajreeni/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4e6d8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@500;600;700&family=Great+Vibes&family=Mulish:wght@400;600;700&display=swap">
+<style>
+/* One narrow column like a silk scroll: doors open → card → countdown → save the date → getting there. */
+:root{
+  --silk:#f4e6d8; --silk-2:#ead4bf; --silk-3:#fbf3ea;
+  --ink:#45201a; --ink-soft:#7a4b3f;
+  --gamosa:#c23a2b; --gold:#b0843a; --gold-2:#d9b56a;
+  --f-script:"Great Vibes","Snell Roundhand",cursive;
+  --f-serif:"Cormorant","Cormorant Garamond",Georgia,serif;
+  --f-body:"Mulish",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+body{margin:0;background:var(--silk);color:var(--ink);font:16px/1.6 var(--f-body);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  background-image:radial-gradient(circle at 15% 8%,rgba(255,255,255,.6),transparent 40%),radial-gradient(circle at 85% 95%,rgba(194,58,43,.07),transparent 45%);
+  background-attachment:fixed}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:34px 44px;display:flex;flex-direction:column;gap:52px}
+
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* ===== Doors ===== */
+#doors{position:fixed;inset:0;height:100vh;height:100dvh;z-index:20;perspective:1600px;display:flex}
+.door{flex:1;position:relative;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.6,.05,.25,1);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(176,132,58,.16) 0 2px, transparent 3px) 0 0/26px 26px,
+    linear-gradient(160deg,var(--silk-3),var(--silk) 55%,var(--silk-2));
+  box-shadow:inset 0 0 0 10px var(--silk-2), inset 0 0 0 12px var(--gold-2)}
+.door.l{transform-origin:left center;border-right:1px solid var(--gold)}
+.door.r{transform-origin:right center;border-left:1px solid var(--gold)}
+.door::before{content:"";position:absolute;inset:44px 30px 90px;border:1.5px solid var(--gold);border-radius:50% 50% 6px 6px/22% 22% 6px 6px;opacity:.7}
+.door.l::after,.door.r::after{content:"";position:absolute;top:78%;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 2px 4px rgba(69,32,26,.3)}
+.door.l::after{right:14px}.door.r::after{left:14px}
+#doors.open .door.l{transform:rotateY(-104deg)}
+#doors.open .door.r{transform:rotateY(104deg)}
+#doors.gone{display:none}
+.seal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;z-index:2;padding:24px;transition:opacity .5s}
+#doors.open .seal{opacity:0;pointer-events:none}
+.seal .dear{font:italic 500 22px/1.3 var(--f-serif);color:var(--ink-soft)}
+.seal .who{font:400 clamp(40px,12vw,58px)/1.1 var(--f-script);color:var(--ink);max-width:14ch;text-wrap:balance;background:radial-gradient(closest-side,var(--silk) 60%,transparent);padding:6px 18px}
+.seal .knock{margin-top:18px;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--silk);border:0;border-radius:99px;padding:14px 26px;font:700 13px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px -10px rgba(69,32,26,.7)}
+.seal .knock:focus-visible{outline:2px solid var(--gamosa);outline-offset:4px}
+.seal .knock .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-2);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+
+/* ===== Page ===== */
+.hero{text-align:center;display:flex;flex-direction:column;gap:4px}
+.hello{font:italic 500 22px/1.35 var(--f-serif);color:var(--gamosa);margin:0;text-wrap:balance}
+.eyebrow{font:700 11px/1 var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+.names{font:400 clamp(54px,15vw,78px)/1.05 var(--f-script);margin:4px 0 0}
+.names .amp{display:block;font-size:.48em;color:var(--gamosa);line-height:1.25}
+.sub{font:italic 500 20px/1.4 var(--f-serif);color:var(--ink-soft);margin:6px auto 0;max-width:30ch;text-wrap:balance}
+
+/* ===== The card: layered artwork + live text ===== */
+.stage{perspective:1200px}
+.invite{position:relative;margin:0;container-type:inline-size;aspect-ratio:9/16;overflow:hidden;border-radius:8px;color:#c4161c;
+  background:radial-gradient(ellipse at 50% 45%,#fbf4ee,#f3e7dd 75%);
+  box-shadow:0 30px 60px -28px rgba(69,32,26,.55),0 4px 14px -6px rgba(69,32,26,.18);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);touch-action:pan-y}
+.invite.live{transition:transform .08s linear}
+.invite.live .lay{transition:transform .08s linear,translate 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
+.lay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  transform:translate(calc(var(--px,0) * var(--z) * -1px),calc(var(--py,0) * var(--z) * -1px)) scale(var(--s,1.03));
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),translate 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
+.lay.garland{translate:0 -35%;opacity:0}
+.lay.hangers{translate:0 -60%;opacity:0;transition-delay:0s,.3s,.3s}
+.lay.meadow{translate:0 25%;opacity:0;transition-delay:0s,.2s,.2s}
+body.revealed .lay{translate:0 0;opacity:1}
+.txt{position:absolute;left:20%;right:20%;top:18.5%;bottom:20%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+  transform:translate(calc(var(--px,0) * 4px),calc(var(--py,0) * 4px));transition:transform .5s}
+.txt p,.txt h1{margin:0}
+.txt .xorai{width:15cqw;height:auto}
+.sc{font:600 3.15cqw/1.4 "Cormorant SC","Cormorant",serif;letter-spacing:.03em;text-wrap:balance}
+.names{font:400 11cqw/1 var(--f-script);color:#c4161c;margin:0}
+.names .amp{display:block;font-size:.62em;line-height:1.1}
+.save{font:400 6.6cqw/1 var(--f-script);color:#6b1d1d;margin-bottom:1.4cqw!important}
+.date{font:600 4.5cqw/1.2 "Cormorant SC",serif;color:#b3121a}
+.grp{display:flex;flex-direction:column;align-items:center;gap:.8cqw}
+.glare{position:absolute;inset:0;pointer-events:none;z-index:3;mix-blend-mode:soft-light;opacity:var(--go,0);transition:opacity .6s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.95),rgba(255,240,210,.35) 22%,transparent 52%)}
+
+/* reveal once the doors open */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 1s + .6s)}
+body.revealed .rv{opacity:1;transform:none}
+
+.motif{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;overflow:visible}
+#assam .metal,.as-sym .metal{fill:var(--gold)}
+#assam .metal-d,.as-sym .metal-d{fill:#8a6427}
+#assam .shine,.as-sym .shine{fill:var(--gold-2)}
+#assam .line{stroke:var(--gold);stroke-width:1.2;fill:none}
+#assam .japi,.as-sym .japi{fill:#c9a46a}
+#assam .japi-d,.as-sym .japi-d{fill:#a07a43}
+#assam .red,.as-sym .red{fill:var(--gamosa)}
+#assam .ink,.as-sym .ink{fill:var(--ink)}
+.seal .motif{max-width:300px;margin-bottom:6px}
+.bigxorai{width:min(52vw,210px);height:auto;margin-bottom:4px;filter:drop-shadow(0 14px 14px rgba(69,32,26,.22));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+
+section{display:flex;flex-direction:column;gap:18px}
+h2{font:600 32px/1.15 var(--f-serif);margin:0;text-align:center;text-wrap:balance}
+h2 small{display:block;font:700 11px/1 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--gamosa);margin-bottom:10px}
+.note{text-align:center;font-size:14px;color:var(--ink-soft);margin:0;text-wrap:balance}
+
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ring{position:relative;aspect-ratio:1;max-width:100%;min-width:0}
+.ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{stroke:var(--silk-2)}
+.ring .arc{stroke:var(--gamosa);transition:stroke-dashoffset .6s ease}
+.ring:first-child .arc{stroke:var(--gold)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:600 clamp(24px,7vw,32px)/1 var(--f-serif);font-variant-numeric:tabular-nums lining-nums}
+.ring span{font:700 9px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+
+.btns{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;gap:12px;text-decoration:none;font:600 15px/1.2 var(--f-body);padding:16px 18px;border-radius:14px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:rgba(69,32,26,.06)}
+.btn:active{transform:scale(.98)}
+.btn .t{display:flex;align-items:center;gap:12px}
+.btn .k{font-size:12px;font-weight:400;color:var(--ink-soft)}
+.btn.primary{background:var(--ink);color:var(--silk);border-color:var(--ink)}
+.btn.primary .k{color:#dcbfa9}
+.btn.primary:hover{background:#5a2a22}
+.btn:focus-visible{outline:2px solid var(--gamosa);outline-offset:3px}
+.btn svg{flex:none}
+
+.venue{text-align:center;margin:0}
+.venue span{display:block;font:15px/1.5 var(--f-body);color:var(--ink-soft)}
+
+
+footer{text-align:center;display:flex;flex-direction:column;gap:6px}
+footer .sig{font:400 34px/1 var(--f-script)}
+footer p{margin:0;font-size:13px;color:var(--ink-soft)}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--silk);font-size:14px;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){.door{transition:none}.seal .knock .dot{animation:none}.bigxorai{animation:none}.rv,.lay{transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="assam" viewBox="0 0 360 60">
+    <path class="line" d="M4 41 H70 M290 41 H356"/>
+    <path class="line" d="M136 41 H152 M208 41 H224"/>
+    <path class="metal" d="M2 41 l3 -3 3 3 -3 3z M352 41 l3 -3 3 3 -3 3z"/>
+    <path class="metal" d="M141 41 l3 -2.5 3 2.5 -3 2.5z M213 41 l3 -2.5 3 2.5 -3 2.5z"/>
+    <g transform="translate(103 0)">
+      <ellipse class="japi-d" cx="0" cy="41" rx="27" ry="6.5"/>
+      <ellipse class="japi" cx="0" cy="39.5" rx="27" ry="6"/>
+      <ellipse class="red" cx="0" cy="39.5" rx="20" ry="4.3"/>
+      <path class="japi" d="M-13 39 Q-11 25 0 21 Q11 25 13 39 Z"/>
+      <path class="red" d="M-12.2 34 Q0 30.5 12.2 34 L12.7 37 Q0 33.5 -12.7 37 Z"/>
+      <path class="japi-d" d="M-9 27 Q0 24 9 27 L8 28.6 Q0 25.8 -8 28.6 Z"/>
+      <circle class="ink" cx="0" cy="20" r="1.8"/>
+      <circle class="shine" cx="-14" cy="40" r="1"/><circle class="shine" cx="14" cy="40" r="1"/><circle class="shine" cx="0" cy="43.4" r="1"/>
+      <circle class="shine" cx="-7" cy="42.6" r=".9"/><circle class="shine" cx="7" cy="42.6" r=".9"/>
+    </g>
+    <g transform="translate(257 0)">
+      <ellipse class="japi-d" cx="0" cy="41" rx="27" ry="6.5"/>
+      <ellipse class="japi" cx="0" cy="39.5" rx="27" ry="6"/>
+      <ellipse class="red" cx="0" cy="39.5" rx="20" ry="4.3"/>
+      <path class="japi" d="M-13 39 Q-11 25 0 21 Q11 25 13 39 Z"/>
+      <path class="red" d="M-12.2 34 Q0 30.5 12.2 34 L12.7 37 Q0 33.5 -12.7 37 Z"/>
+      <path class="japi-d" d="M-9 27 Q0 24 9 27 L8 28.6 Q0 25.8 -8 28.6 Z"/>
+      <circle class="ink" cx="0" cy="20" r="1.8"/>
+      <circle class="shine" cx="-14" cy="40" r="1"/><circle class="shine" cx="14" cy="40" r="1"/><circle class="shine" cx="0" cy="43.4" r="1"/>
+      <circle class="shine" cx="-7" cy="42.6" r=".9"/><circle class="shine" cx="7" cy="42.6" r=".9"/>
+    </g>
+    <!-- xorai -->
+    <g>
+      <path class="metal-d" d="M166 57 H194 L189 51 H171 Z"/>
+      <path class="metal" d="M168 55.5 H192 L188.5 51 H171.5 Z"/>
+      <rect class="metal" x="177.5" y="42" width="5" height="9"/>
+      <ellipse class="metal-d" cx="180" cy="46" rx="4.6" ry="2.4"/>
+      <path class="metal-d" d="M158 37 Q180 47 202 37 L200 40 Q180 49 160 40 Z"/>
+      <path class="metal" d="M157 35.5 Q180 45 203 35.5 L202 37.5 Q180 46.5 158 37.5 Z"/>
+      <path class="metal" d="M165 35 Q165 21 180 17 Q195 21 195 35 Z"/>
+      <path class="shine" d="M169 33 Q169 23 177 19.5 Q172 25 172 33 Z" opacity=".7"/>
+      <path class="metal-d" d="M166 29.5 Q180 27 194 29.5 L194.3 31.2 Q180 28.7 165.7 31.2 Z"/>
+      <path class="metal-d" d="M174 18.4 Q180 16.4 186 18.4 L184.5 15 Q180 13.8 175.5 15 Z"/>
+      <ellipse class="metal" cx="180" cy="11.5" rx="3" ry="3.6"/>
+      <rect class="metal" x="179.2" y="4" width="1.6" height="5"/>
+      <circle class="metal" cx="180" cy="3.4" r="1.6"/>
+    </g>
+  </symbol>
+  <symbol id="xorai-s" viewBox="154 0 52 58"><g class="as-sym">
+    <g>
+      <path class="metal-d" d="M166 57 H194 L189 51 H171 Z"/>
+      <path class="metal" d="M168 55.5 H192 L188.5 51 H171.5 Z"/>
+      <rect class="metal" x="177.5" y="42" width="5" height="9"/>
+      <ellipse class="metal-d" cx="180" cy="46" rx="4.6" ry="2.4"/>
+      <path class="metal-d" d="M158 37 Q180 47 202 37 L200 40 Q180 49 160 40 Z"/>
+      <path class="metal" d="M157 35.5 Q180 45 203 35.5 L202 37.5 Q180 46.5 158 37.5 Z"/>
+      <path class="metal" d="M165 35 Q165 21 180 17 Q195 21 195 35 Z"/>
+      <path class="shine" d="M169 33 Q169 23 177 19.5 Q172 25 172 33 Z" opacity=".7"/>
+      <path class="metal-d" d="M166 29.5 Q180 27 194 29.5 L194.3 31.2 Q180 28.7 165.7 31.2 Z"/>
+      <path class="metal-d" d="M174 18.4 Q180 16.4 186 18.4 L184.5 15 Q180 13.8 175.5 15 Z"/>
+      <ellipse class="metal" cx="180" cy="11.5" rx="3" ry="3.6"/>
+      <rect class="metal" x="179.2" y="4" width="1.6" height="5"/>
+      <circle class="metal" cx="180" cy="3.4" r="1.6"/>
+    </g>
+  </g></symbol>
+  <symbol id="japi-s" viewBox="0 18 60 30"><g class="as-sym"><g transform="translate(30 0)">
+      <ellipse class="japi-d" cx="0" cy="41" rx="27" ry="6.5"/>
+      <ellipse class="japi" cx="0" cy="39.5" rx="27" ry="6"/>
+      <ellipse class="red" cx="0" cy="39.5" rx="20" ry="4.3"/>
+      <path class="japi" d="M-13 39 Q-11 25 0 21 Q11 25 13 39 Z"/>
+      <path class="red" d="M-12.2 34 Q0 30.5 12.2 34 L12.7 37 Q0 33.5 -12.7 37 Z"/>
+      <path class="japi-d" d="M-9 27 Q0 24 9 27 L8 28.6 Q0 25.8 -8 28.6 Z"/>
+      <circle class="ink" cx="0" cy="20" r="1.8"/>
+      <circle class="shine" cx="-14" cy="40" r="1"/><circle class="shine" cx="14" cy="40" r="1"/><circle class="shine" cx="0" cy="43.4" r="1"/>
+      <circle class="shine" cx="-7" cy="42.6" r=".9"/><circle class="shine" cx="7" cy="42.6" r=".9"/>
+    </g>
+    </g></symbol>
+  <symbol id="kopou" viewBox="0 0 100 160"><g class="kp"><path class="lf" d="M0 6 C24 -2 58 0 86 14 C60 8 30 8 0 14Z"/><path class="lf2" d="M0 12 C20 18 40 34 52 56 C34 38 18 28 0 22Z"/><path class="lf" d="M0 16 C16 12 34 16 48 26 C32 22 16 22 0 24Z" opacity=".85"/><path class="st" d="M40 12 C66 18 70 60 92 148"/><g class="fb" transform="translate(47.1 7.4)"><ellipse cx="0" cy="-2.76" rx="1.87" ry="2.76" transform="rotate(23.3)"/><ellipse cx="0" cy="-2.76" rx="1.87" ry="2.76" transform="rotate(95.3)"/><ellipse cx="0" cy="-2.76" rx="1.87" ry="2.76" transform="rotate(167.3)"/><ellipse cx="0" cy="-2.76" rx="1.87" ry="2.76" transform="rotate(239.3)"/><ellipse cx="0" cy="-2.76" rx="1.87" ry="2.76" transform="rotate(311.3)"/><circle class="fc" r="0.98"/></g><g class="fa" transform="translate(53.2 11.5)"><ellipse cx="0" cy="-2.64" rx="1.79" ry="2.64" transform="rotate(46.9)"/><ellipse cx="0" cy="-2.64" rx="1.79" ry="2.64" transform="rotate(118.9)"/><ellipse cx="0" cy="-2.64" rx="1.79" ry="2.64" transform="rotate(190.9)"/><ellipse cx="0" cy="-2.64" rx="1.79" ry="2.64" transform="rotate(262.9)"/><ellipse cx="0" cy="-2.64" rx="1.79" ry="2.64" transform="rotate(334.9)"/><circle class="fc" r="0.94"/></g><g class="fa" transform="translate(58.3 16.9)"><ellipse cx="0" cy="-2.52" rx="1.71" ry="2.52" transform="rotate(38.6)"/><ellipse cx="0" cy="-2.52" rx="1.71" ry="2.52" transform="rotate(110.6)"/><ellipse cx="0" cy="-2.52" rx="1.71" ry="2.52" transform="rotate(182.6)"/><ellipse cx="0" cy="-2.52" rx="1.71" ry="2.52" transform="rotate(254.6)"/><ellipse cx="0" cy="-2.52" rx="1.71" ry="2.52" transform="rotate(326.6)"/><circle class="fc" r="0.89"/></g><g class="fa" transform="translate(43.7 20.4)"><ellipse cx="0" cy="-2.70" rx="1.83" ry="2.70" transform="rotate(10.9)"/><ellipse cx="0" cy="-2.70" rx="1.83" ry="2.70" transform="rotate(82.9)"/><ellipse cx="0" cy="-2.70" rx="1.83" ry="2.70" transform="rotate(154.9)"/><ellipse cx="0" cy="-2.70" rx="1.83" ry="2.70" transform="rotate(226.9)"/><ellipse cx="0" cy="-2.70" rx="1.83" ry="2.70" transform="rotate(298.9)"/><circle class="fc" r="0.96"/></g><g class="fb" transform="translate(47.5 22.8)"><ellipse cx="0" cy="-2.58" rx="1.75" ry="2.58" transform="rotate(5.2)"/><ellipse cx="0" cy="-2.58" rx="1.75" ry="2.58" transform="rotate(77.2)"/><ellipse cx="0" cy="-2.58" rx="1.75" ry="2.58" transform="rotate(149.2)"/><ellipse cx="0" cy="-2.58" rx="1.75" ry="2.58" transform="rotate(221.2)"/><ellipse cx="0" cy="-2.58" rx="1.75" ry="2.58" transform="rotate(293.2)"/><circle class="fc" r="0.92"/></g><g class="fb" transform="translate(62.5 23.4)"><ellipse cx="0" cy="-2.40" rx="1.63" ry="2.40" transform="rotate(4.2)"/><ellipse cx="0" cy="-2.40" rx="1.63" ry="2.40" transform="rotate(76.2)"/><ellipse cx="0" cy="-2.40" rx="1.63" ry="2.40" transform="rotate(148.2)"/><ellipse cx="0" cy="-2.40" rx="1.63" ry="2.40" transform="rotate(220.2)"/><ellipse cx="0" cy="-2.40" rx="1.63" ry="2.40" transform="rotate(292.2)"/><circle class="fc" r="0.85"/></g><g class="fa" transform="translate(51.3 26.5)"><ellipse cx="0" cy="-2.46" rx="1.67" ry="2.46" transform="rotate(26.3)"/><ellipse cx="0" cy="-2.46" rx="1.67" ry="2.46" transform="rotate(98.3)"/><ellipse cx="0" cy="-2.46" rx="1.67" ry="2.46" transform="rotate(170.3)"/><ellipse cx="0" cy="-2.46" rx="1.67" ry="2.46" transform="rotate(242.3)"/><ellipse cx="0" cy="-2.46" rx="1.67" ry="2.46" transform="rotate(314.3)"/><circle class="fc" r="0.87"/></g><g class="fa" transform="translate(66.0 30.9)"><ellipse cx="0" cy="-2.29" rx="1.55" ry="2.29" transform="rotate(2.7)"/><ellipse cx="0" cy="-2.29" rx="1.55" ry="2.29" transform="rotate(74.7)"/><ellipse cx="0" cy="-2.29" rx="1.55" ry="2.29" transform="rotate(146.7)"/><ellipse cx="0" cy="-2.29" rx="1.55" ry="2.29" transform="rotate(218.7)"/><ellipse cx="0" cy="-2.29" rx="1.55" ry="2.29" transform="rotate(290.7)"/><circle class="fc" r="0.81"/></g><g class="fa" transform="translate(55.0 31.9)"><ellipse cx="0" cy="-2.35" rx="1.59" ry="2.35" transform="rotate(36.5)"/><ellipse cx="0" cy="-2.35" rx="1.59" ry="2.35" transform="rotate(108.5)"/><ellipse cx="0" cy="-2.35" rx="1.59" ry="2.35" transform="rotate(180.5)"/><ellipse cx="0" cy="-2.35" rx="1.59" ry="2.35" transform="rotate(252.5)"/><ellipse cx="0" cy="-2.35" rx="1.59" ry="2.35" transform="rotate(324.5)"/><circle class="fc" r="0.83"/></g><g class="fb" transform="translate(58.7 38.8)"><ellipse cx="0" cy="-2.23" rx="1.51" ry="2.23" transform="rotate(31.2)"/><ellipse cx="0" cy="-2.23" rx="1.51" ry="2.23" transform="rotate(103.2)"/><ellipse cx="0" cy="-2.23" rx="1.51" ry="2.23" transform="rotate(175.2)"/><ellipse cx="0" cy="-2.23" rx="1.51" ry="2.23" transform="rotate(247.2)"/><ellipse cx="0" cy="-2.23" rx="1.51" ry="2.23" transform="rotate(319.2)"/><circle class="fc" r="0.79"/></g><g class="fa" transform="translate(69.1 39.6)"><ellipse cx="0" cy="-2.17" rx="1.47" ry="2.17" transform="rotate(5.0)"/><ellipse cx="0" cy="-2.17" rx="1.47" ry="2.17" transform="rotate(77.0)"/><ellipse cx="0" cy="-2.17" rx="1.47" ry="2.17" transform="rotate(149.0)"/><ellipse cx="0" cy="-2.17" rx="1.47" ry="2.17" transform="rotate(221.0)"/><ellipse cx="0" cy="-2.17" rx="1.47" ry="2.17" transform="rotate(293.0)"/><circle class="fc" r="0.77"/></g><g class="fa" transform="translate(62.2 47.2)"><ellipse cx="0" cy="-2.11" rx="1.43" ry="2.11" transform="rotate(6.5)"/><ellipse cx="0" cy="-2.11" rx="1.43" ry="2.11" transform="rotate(78.5)"/><ellipse cx="0" cy="-2.11" rx="1.43" ry="2.11" transform="rotate(150.5)"/><ellipse cx="0" cy="-2.11" rx="1.43" ry="2.11" transform="rotate(222.5)"/><ellipse cx="0" cy="-2.11" rx="1.43" ry="2.11" transform="rotate(294.5)"/><circle class="fc" r="0.75"/></g><g class="fb" transform="translate(72.0 49.5)"><ellipse cx="0" cy="-2.05" rx="1.39" ry="2.05" transform="rotate(30.6)"/><ellipse cx="0" cy="-2.05" rx="1.39" ry="2.05" transform="rotate(102.6)"/><ellipse cx="0" cy="-2.05" rx="1.39" ry="2.05" transform="rotate(174.6)"/><ellipse cx="0" cy="-2.05" rx="1.39" ry="2.05" transform="rotate(246.6)"/><ellipse cx="0" cy="-2.05" rx="1.39" ry="2.05" transform="rotate(318.6)"/><circle class="fc" r="0.73"/></g><g class="fa" transform="translate(65.7 57.2)"><ellipse cx="0" cy="-1.99" rx="1.35" ry="1.99" transform="rotate(59.5)"/><ellipse cx="0" cy="-1.99" rx="1.35" ry="1.99" transform="rotate(131.5)"/><ellipse cx="0" cy="-1.99" rx="1.35" ry="1.99" transform="rotate(203.5)"/><ellipse cx="0" cy="-1.99" rx="1.35" ry="1.99" transform="rotate(275.5)"/><ellipse cx="0" cy="-1.99" rx="1.35" ry="1.99" transform="rotate(347.5)"/><circle class="fc" r="0.71"/></g><g class="fa" transform="translate(74.8 60.7)"><ellipse cx="0" cy="-1.93" rx="1.31" ry="1.93" transform="rotate(8.9)"/><ellipse cx="0" cy="-1.93" rx="1.31" ry="1.93" transform="rotate(80.9)"/><ellipse cx="0" cy="-1.93" rx="1.31" ry="1.93" transform="rotate(152.9)"/><ellipse cx="0" cy="-1.93" rx="1.31" ry="1.93" transform="rotate(224.9)"/><ellipse cx="0" cy="-1.93" rx="1.31" ry="1.93" transform="rotate(296.9)"/><circle class="fc" r="0.69"/></g><g class="fb" transform="translate(69.2 68.6)"><ellipse cx="0" cy="-1.87" rx="1.27" ry="1.87" transform="rotate(16.1)"/><ellipse cx="0" cy="-1.87" rx="1.27" ry="1.87" transform="rotate(88.1)"/><ellipse cx="0" cy="-1.87" rx="1.27" ry="1.87" transform="rotate(160.1)"/><ellipse cx="0" cy="-1.87" rx="1.27" ry="1.87" transform="rotate(232.1)"/><ellipse cx="0" cy="-1.87" rx="1.27" ry="1.87" transform="rotate(304.1)"/><circle class="fc" r="0.66"/></g><g class="fa" transform="translate(77.6 73.3)"><ellipse cx="0" cy="-1.81" rx="1.23" ry="1.81" transform="rotate(45.2)"/><ellipse cx="0" cy="-1.81" rx="1.23" ry="1.81" transform="rotate(117.2)"/><ellipse cx="0" cy="-1.81" rx="1.23" ry="1.81" transform="rotate(189.2)"/><ellipse cx="0" cy="-1.81" rx="1.23" ry="1.81" transform="rotate(261.2)"/><ellipse cx="0" cy="-1.81" rx="1.23" ry="1.81" transform="rotate(333.2)"/><circle class="fc" r="0.64"/></g><g class="fa" transform="translate(72.9 81.5)"><ellipse cx="0" cy="-1.76" rx="1.19" ry="1.76" transform="rotate(68.2)"/><ellipse cx="0" cy="-1.76" rx="1.19" ry="1.76" transform="rotate(140.2)"/><ellipse cx="0" cy="-1.76" rx="1.19" ry="1.76" transform="rotate(212.2)"/><ellipse cx="0" cy="-1.76" rx="1.19" ry="1.76" transform="rotate(284.2)"/><ellipse cx="0" cy="-1.76" rx="1.19" ry="1.76" transform="rotate(356.2)"/><circle class="fc" r="0.62"/></g><g class="fb" transform="translate(80.5 87.2)"><ellipse cx="0" cy="-1.70" rx="1.15" ry="1.70" transform="rotate(41.6)"/><ellipse cx="0" cy="-1.70" rx="1.15" ry="1.70" transform="rotate(113.6)"/><ellipse cx="0" cy="-1.70" rx="1.15" ry="1.70" transform="rotate(185.6)"/><ellipse cx="0" cy="-1.70" rx="1.15" ry="1.70" transform="rotate(257.6)"/><ellipse cx="0" cy="-1.70" rx="1.15" ry="1.70" transform="rotate(329.6)"/><circle class="fc" r="0.60"/></g><g class="fa" transform="translate(76.7 96.0)"><ellipse cx="0" cy="-1.64" rx="1.11" ry="1.64" transform="rotate(28.6)"/><ellipse cx="0" cy="-1.64" rx="1.11" ry="1.64" transform="rotate(100.6)"/><ellipse cx="0" cy="-1.64" rx="1.11" ry="1.64" transform="rotate(172.6)"/><ellipse cx="0" cy="-1.64" rx="1.11" ry="1.64" transform="rotate(244.6)"/><ellipse cx="0" cy="-1.64" rx="1.11" ry="1.64" transform="rotate(316.6)"/><circle class="fc" r="0.58"/></g><g class="fa" transform="translate(83.7 102.6)"><ellipse cx="0" cy="-1.58" rx="1.07" ry="1.58" transform="rotate(70.3)"/><ellipse cx="0" cy="-1.58" rx="1.07" ry="1.58" transform="rotate(142.3)"/><ellipse cx="0" cy="-1.58" rx="1.07" ry="1.58" transform="rotate(214.3)"/><ellipse cx="0" cy="-1.58" rx="1.07" ry="1.58" transform="rotate(286.3)"/><ellipse cx="0" cy="-1.58" rx="1.07" ry="1.58" transform="rotate(358.3)"/><circle class="fc" r="0.56"/></g><g class="fb" transform="translate(80.9 111.9)"><ellipse cx="0" cy="-1.52" rx="1.03" ry="1.52" transform="rotate(3.4)"/><ellipse cx="0" cy="-1.52" rx="1.03" ry="1.52" transform="rotate(75.4)"/><ellipse cx="0" cy="-1.52" rx="1.03" ry="1.52" transform="rotate(147.4)"/><ellipse cx="0" cy="-1.52" rx="1.03" ry="1.52" transform="rotate(219.4)"/><ellipse cx="0" cy="-1.52" rx="1.03" ry="1.52" transform="rotate(291.4)"/><circle class="fc" r="0.54"/></g><g class="fa" transform="translate(87.2 119.5)"><ellipse cx="0" cy="-1.46" rx="0.99" ry="1.46" transform="rotate(61.8)"/><ellipse cx="0" cy="-1.46" rx="0.99" ry="1.46" transform="rotate(133.8)"/><ellipse cx="0" cy="-1.46" rx="0.99" ry="1.46" transform="rotate(205.8)"/><ellipse cx="0" cy="-1.46" rx="0.99" ry="1.46" transform="rotate(277.8)"/><ellipse cx="0" cy="-1.46" rx="0.99" ry="1.46" transform="rotate(349.8)"/><circle class="fc" r="0.52"/></g><g class="fa" transform="translate(85.5 129.4)"><ellipse cx="0" cy="-1.40" rx="0.95" ry="1.40" transform="rotate(20.9)"/><ellipse cx="0" cy="-1.40" rx="0.95" ry="1.40" transform="rotate(92.9)"/><ellipse cx="0" cy="-1.40" rx="0.95" ry="1.40" transform="rotate(164.9)"/><ellipse cx="0" cy="-1.40" rx="0.95" ry="1.40" transform="rotate(236.9)"/><ellipse cx="0" cy="-1.40" rx="0.95" ry="1.40" transform="rotate(308.9)"/><circle class="fc" r="0.50"/></g><g class="fb" transform="translate(91.3 137.9)"><ellipse cx="0" cy="-1.34" rx="0.91" ry="1.34" transform="rotate(10.4)"/><ellipse cx="0" cy="-1.34" rx="0.91" ry="1.34" transform="rotate(82.4)"/><ellipse cx="0" cy="-1.34" rx="0.91" ry="1.34" transform="rotate(154.4)"/><ellipse cx="0" cy="-1.34" rx="0.91" ry="1.34" transform="rotate(226.4)"/><ellipse cx="0" cy="-1.34" rx="0.91" ry="1.34" transform="rotate(298.4)"/><circle class="fc" r="0.48"/></g><ellipse class="fb" cx="92.3" cy="147.4" rx="1.6" ry="2.2"/><g class="fa" transform="translate(90.5 148.4)"><ellipse cx="0" cy="-1.28" rx="0.87" ry="1.28" transform="rotate(8.5)"/><ellipse cx="0" cy="-1.28" rx="0.87" ry="1.28" transform="rotate(80.5)"/><ellipse cx="0" cy="-1.28" rx="0.87" ry="1.28" transform="rotate(152.5)"/><ellipse cx="0" cy="-1.28" rx="0.87" ry="1.28" transform="rotate(224.5)"/><ellipse cx="0" cy="-1.28" rx="0.87" ry="1.28" transform="rotate(296.5)"/><circle class="fc" r="0.46"/></g><ellipse class="fb" cx="93.0" cy="154.0" rx="1.6" ry="2.2"/></g></symbol>
+  <defs><linearGradient id="foilG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6a2a"/><stop offset=".45" stop-color="#e2bf72"/><stop offset=".6" stop-color="#b8863c"/><stop offset="1" stop-color="#8a5a20"/></linearGradient></defs>
+  <defs><pattern id="weave" width="32" height="46" patternUnits="userSpaceOnUse" x="9"><path class="w" d="M0 23h2v2h-2zM2 21h2v2h-2zM2 25h2v2h-2zM4 19h2v2h-2zM4 27h2v2h-2zM6 17h2v2h-2zM6 23h2v2h-2zM6 29h2v2h-2zM8 15h2v2h-2zM8 21h2v2h-2zM8 25h2v2h-2zM8 31h2v2h-2zM10 13h2v2h-2zM10 19h2v2h-2zM10 23h2v2h-2zM10 27h2v2h-2zM10 33h2v2h-2zM12 15h2v2h-2zM12 21h2v2h-2zM12 25h2v2h-2zM12 31h2v2h-2zM14 17h2v2h-2zM14 23h2v2h-2zM14 29h2v2h-2zM16 19h2v2h-2zM16 27h2v2h-2zM18 21h2v2h-2zM18 25h2v2h-2zM20 23h2v2h-2zM26 23h2v2h-2zM24 23h2v2h-2zM28 23h2v2h-2zM26 25h2v2h-2zM26 21h2v2h-2zM26 29h2v2h-2zM26 17h2v2h-2z"/></pattern></defs>
+</svg>
+
+<div id="doors" aria-label="Invitation">
+  <div class="door l"></div>
+  <div class="door r"></div>
+  <div class="seal">
+    <img class="bigxorai" src="art/xorai.webp" width="460" height="484" alt="">
+    <div class="dear" id="dear">You are warmly invited</div>
+    <div class="who" id="who">Hriday &amp; Rajreeni</div>
+    <button class="knock" id="openBtn" type="button"><span class="dot"></span>Tap to open</button>
+  </div>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <div class="stage">
+  <article class="invite" id="card" aria-label="Wedding reception invitation">
+    <img class="lay bands" src="art/bands.svg" alt="" style="--z:3;--s:1.02">
+    <img class="lay garland" src="art/garland.svg" alt="" style="--z:14;--s:1.06">
+    <div class="txt">
+      <img class="xorai rv" src="art/xorai.webp" width="460" height="484" alt="" style="--d:0">
+      <div class="grp">
+        <p class="sc rv" style="--d:.15">Together with our families, we</p>
+        <h1 class="names rv" style="--d:.35">Hriday<span class="amp">&amp;</span>Rajreeni</h1>
+      </div>
+      <p class="sc rv" style="--d:.6">Request the honour of your gracious presence<br>at our Wedding Reception</p>
+      <div class="grp">
+        <p class="save rv" style="--d:.8">Save the Date</p>
+        <p class="date rv" style="--d:.9">Sunday, 31st January 2027</p>
+        <p class="sc rv" style="--d:1">Time · 2 PM to 10 PM</p>
+      </div>
+      <div class="grp rv" style="--d:1.15">
+        <p class="sc">:: Venue ::</p>
+        <p class="sc">Bimala Bibah Bhawan<br>Beltola Jayanagar Rd,<br>Khanapara, Guwahati</p>
+      </div>
+    </div>
+    <img class="lay hangers" src="art/hangers.svg" alt="" style="--z:22;--s:1.05">
+    <img class="lay meadow" src="art/meadow.svg" alt="" style="--z:18;--s:1.06">
+    <div class="glare" aria-hidden="true"></div>
+  </article>
+  </div>
+
+  <svg class="motif" viewBox="0 0 360 60" role="img" aria-label="Xorai and japi"><use href="#assam"/></svg>
+
+  <section aria-labelledby="h-count">
+    <h2 id="h-count">Counting down</h2>
+    <div class="count" role="timer">
+      <div class="ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" fill="none" stroke-width="5"/><circle class="arc" id="a-d" cx="50" cy="50" r="44" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div><b id="cd-d">–</b><span>days</span></div></div>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" fill="none" stroke-width="5"/><circle class="arc" id="a-h" cx="50" cy="50" r="44" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div><b id="cd-h">–</b><span>hours</span></div></div>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" fill="none" stroke-width="5"/><circle class="arc" id="a-m" cx="50" cy="50" r="44" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div><b id="cd-m">–</b><span>mins</span></div></div>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" fill="none" stroke-width="5"/><circle class="arc" id="a-s" cx="50" cy="50" r="44" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div><b id="cd-s">–</b><span>secs</span></div></div>
+    </div>
+    <p class="note" id="countNote" hidden></p>
+  </section>
+
+  <section aria-labelledby="h-save">
+    <h2 id="h-save">Save the date</h2>
+    <div class="btns" id="calBtns">
+      <a class="btn" id="b-ics" href="invite.ics" data-os="ios">
+        <span class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>iPhone calendar</span>
+      </a>
+      <a class="btn" id="b-google" target="_blank" rel="noopener" data-os="android">
+        <span class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15h6"/></svg>Android calendar</span>
+      </a>
+    </div>
+    <p class="note">Includes reminders a day before and 2 hours before.</p>
+  </section>
+
+  <section aria-labelledby="h-venue">
+    <h2 id="h-venue">Bimala Bibah Bhawan</h2>
+    <p class="venue"><span>Beltola Jayanagar Rd, Jaya Nagar, Khanapara, Guwahati, Assam 781022</span></p>
+    <div class="btns">
+      <a class="btn primary" id="b-maps" target="_blank" rel="noopener" href="https://www.google.com/maps?geocode=KbHncGMzX1o3MeN20cL7RCgx&amp;daddr=Bimala+Bibah+Bhawan,+Beltola+Jayanagar+Rd,+Jaya+Nagar,+Khanapara,+Guwahati,+Assam+781022">
+        <span class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Get directions</span>
+      </a>
+      <button class="btn" id="b-share" type="button">
+        <span class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share the invite</span>
+      </button>
+    </div>
+  </section>
+
+  <svg class="motif" viewBox="0 0 360 60" role="img" aria-label="Xorai and japi"><use href="#assam"/></svg>
+
+  <footer>
+    <div class="sig">Hriday &amp; Rajreeni</div>
+    <p>With love, from Guwahati</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const params = new URLSearchParams(location.search);
+  const base = location.origin + location.pathname;
+
+  const START = Date.UTC(2027,0,31,8,30);   // 2 PM IST
+  const END   = Date.UTC(2027,0,31,16,30);  // 10 PM IST
+  const TITLE = "Hriday & Rajreeni · Wedding Reception";
+  const LOC   = "Bimala Bibah Bhawan, Beltola Jayanagar Rd, Jaya Nagar, Khanapara, Guwahati, Assam 781022";
+  const DESC  = "Please join us to celebrate the beginning of our happily ever after.\n2 PM – 10 PM\nInvitation: " + base;
+
+  /* Petals */
+  const cv = $('petals'), cx = cv.getContext('2d');
+  let W, H, petals = [], tiltX = 0, running = false, endAt = 0;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const size = () => { W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); };
+  size(); addEventListener('resize', size);
+  const COLORS = ['#e9a3a8','#f2c1c0','#d97b86','#f6d7c3','#e7b25c'];
+  const mk = burst => ({x: burst ? W/2 + (Math.random()-.5)*W*.3 : Math.random()*W, y: burst ? H*.45 : -20,
+    vx: burst ? (Math.random()-.5)*6 : (Math.random()-.5)*.6, vy: burst ? -Math.random()*5-2 : Math.random()*.8+.6,
+    r: Math.random()*5+5, a: Math.random()*6.28, va: (Math.random()-.5)*.08, c: COLORS[Math.random()*COLORS.length|0], o: Math.random()*.4+.6});
+  function petal(p){
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.globalAlpha = p.o; cx.fillStyle = p.c;
+    cx.beginPath(); cx.moveTo(0,-p.r); cx.bezierCurveTo(p.r*.9,-p.r*.6,p.r*.7,p.r*.7,0,p.r); cx.bezierCurveTo(-p.r*.7,p.r*.7,-p.r*.9,-p.r*.6,0,-p.r); cx.fill(); cx.restore();
+  }
+  function frame(){
+    cx.clearRect(0,0,W,H);
+    const now = performance.now();
+    if (now < endAt && petals.length < 34 && Math.random() < .25) petals.push(mk(false));
+    petals.forEach(p => { if (p.vy < 1.4) p.vy += .06; p.vx += (tiltX*.02 - p.vx*.02); p.x += p.vx + Math.sin(p.a)*.4; p.y += p.vy; p.a += p.va; petal(p); });
+    petals = petals.filter(p => p.y < H + 30 && p.x > -40 && p.x < W + 40);
+    if (petals.length || now < endAt) requestAnimationFrame(frame); else { running = false; cx.clearRect(0,0,W,H); }
+  }
+  function shower(ms, burst){
+    if (reduce) return;
+    endAt = Math.max(endAt, performance.now() + ms);
+    if (burst) for (let i=0;i<40;i++) petals.push(mk(true));
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  // Tilt the phone and the falling petals drift with it
+  addEventListener('deviceorientation', e => { if (e.gamma != null) tiltX = Math.max(-40, Math.min(40, e.gamma)); });
+
+  /* Doors */
+  const doors = $('doors');
+  function openDoors(){
+    if (doors.classList.contains('open')) return;
+    doors.classList.add('open');
+    document.body.classList.remove('locked');
+    shower(9000, true);
+    document.body.classList.add('revealed');
+    setTimeout(() => doors.classList.add('gone'), reduce ? 0 : 1700);
+  }
+  $('openBtn').addEventListener('click', openDoors);
+  if (params.has('open')) openDoors();
+
+  /* Calendar links */
+  const g = new URLSearchParams({action:"TEMPLATE", text:TITLE, dates:"20270131T083000Z/20270131T163000Z", location:LOC, details:DESC, ctz:"Asia/Kolkata"});
+  $('b-google').href = "https://calendar.google.com/calendar/render?" + g;
+  const ua = navigator.userAgent;
+  const os = /Android/.test(ua) ? 'android' : /iPhone|iPad|iPod|Macintosh/.test(ua) ? 'ios' : null;
+  if (os) { const b = document.querySelector(`#calBtns [data-os="${os}"]`); b.classList.add('primary'); b.parentNode.prepend(b); }
+  document.querySelectorAll('#calBtns .btn').forEach(b => b.addEventListener('click', () => shower(2500, true)));
+
+  /* Countdown rings */
+  const C = 276.5, pad = n => String(n).padStart(2,'0');
+  const set = (id, val, frac) => { $('cd-'+id).textContent = val; $('a-'+id).style.strokeDashoffset = C * (1 - frac); };
+  const totalDays = Math.max(1, Math.ceil((START - Date.UTC(2026,11,1)) / 864e5));
+  function tick(){
+    const now = Date.now();
+    if (now >= START) $('countNote').hidden = false;
+    if (now >= START) $('countNote').textContent = now < END ? "The celebration is on right now. Come on in!" : "Thank you for celebrating with us.";
+    const s = Math.max(0, Math.floor((START - now)/1000));
+    const d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
+    set('d', d, Math.min(1, d/totalDays)); set('h', pad(h), h/24); set('m', pad(m), m/60); set('s', pad(sec), sec/60);
+  }
+  tick(); setInterval(tick, 1000);
+
+
+  /* The card tilts under a finger and the gold catches the light */
+  const card = $('card');
+  const setLight = (px, py) => {           // px, py in 0..1
+    card.style.setProperty('--ry', ((px - .5) * 14).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((.5 - py) * 10).toFixed(2) + 'deg');
+    card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    card.style.setProperty('--px', (px - .5).toFixed(3));
+    card.style.setProperty('--py', (py - .5).toFixed(3));
+  };
+  const move = e => { const r = card.getBoundingClientRect(); setLight(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))); };
+  if (!reduce) {
+    card.addEventListener('pointerenter', () => { card.classList.add('live'); card.style.setProperty('--go', '.9'); });
+    card.addEventListener('pointermove', move);
+    const rest = () => { card.classList.remove('live'); card.style.setProperty('--go', '0'); ['--rx','--ry'].forEach(p => card.style.setProperty(p, '0deg')); ['--px','--py'].forEach(p => card.style.setProperty(p, '0')); };
+    card.addEventListener('pointerleave', rest); card.addEventListener('pointercancel', rest); card.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') rest(); });
+    // phones: if the browser already shares tilt (Android), the gold follows it
+    addEventListener('deviceorientation', e => { if (e.gamma == null || card.classList.contains('live')) return; card.style.setProperty('--px', (Math.max(-30, Math.min(30, e.gamma)) / 60).toFixed(3)); if (e.beta != null) card.style.setProperty('--py', (Math.max(-30, Math.min(30, e.beta - 45)) / 60).toFixed(3)); });
+  }
+
+  /* Double-tap the card for a handful of petals */
+  let lastTap = 0;
+  $('card').addEventListener('click', () => { const n = Date.now(); if (n - lastTap < 350) shower(1800, true); lastTap = n; });
+
+  /* Share */
+  const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
+  const shareText = "You're invited to Hriday & Rajreeni's wedding reception · Sunday, 31 January 2027 · Guwahati";
+  $('b-share').addEventListener('click', async () => {
+    try { if (navigator.share) { await navigator.share({title: TITLE, text: shareText, url: base}); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    location.href = "https://wa.me/?text=" + encodeURIComponent(shareText + "\n" + base);
+  });
+
+})();
+</script>
+</body>
+</html>

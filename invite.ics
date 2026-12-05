@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hriday & Rajreeni//Wedding Reception//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reception-20270131@hriday-rajreeni
+DTSTAMP:20261202T000000Z
+DTSTART:20270131T083000Z
+DTEND:20270131T163000Z
+SUMMARY:Hriday & Rajreeni · Wedding Reception
+LOCATION:Bimala Bibah Bhawan\, Beltola Jayanagar Rd\, Jaya Nagar\, Khanapara\, Guwahati\, Assam 781022
+DESCRIPTION:Please join us to celebrate the beginning of our happily ever after.\n2 PM – 10 PM IST\nDirections: https://www.google.com/maps?geocode=KbHncGMzX1o3MeN20cL7RCgx&daddr=Bimala+Bibah+Bhawan,+Beltola+Jayanagar+Rd,+Jaya+Nagar,+Khanapara,+Guwahati,+Assam+781022
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hriday & Rajreeni's reception is tomorrow
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hriday & Rajreeni's reception starts in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
