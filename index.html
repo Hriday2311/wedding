@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hriday &amp; Rajreeni</title>
-<meta name="description" content="Wedding Reception · Sunday, 31 January 2027 · 2 PM – 10 PM · Bimala Bibah Bhawan, Guwahati">
+<meta name="description" content="Wedding Reception · Sunday, 31 January 2027 · 3 PM – 10 PM · Bimala Bibah Bhawan, Guwahati">
 <meta property="og:title" content="Hriday & Rajreeni · Wedding Reception">
-<meta property="og:description" content="Sunday, 31 January 2027 · 2–10 PM · Bimala Bibah Bhawan, Guwahati. Open to save the date.">
-<meta property="og:image" content="https://hriday2311.github.io/wedding/og.jpg">
+<meta property="og:description" content="Sunday, 31 January 2027 · 3–10 PM · Bimala Bibah Bhawan, Guwahati. Open to save the date.">
+<meta property="og:image" content="https://hriday2311.github.io/wedding/og.jpg?v=2">
 <meta property="og:url" content="https://hriday2311.github.io/wedding/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -88,12 +88,20 @@ button{font:inherit;color:inherit}
 .lay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   transform:translate(calc(var(--px,0) * var(--z) * -1px),calc(var(--py,0) * var(--z) * -1px)) scale(var(--s,1.03));
   transition:transform .5s cubic-bezier(.2,.7,.2,1),translate 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
-.lay.garland{clip-path:inset(0 0 100% 0);transition:transform .5s,clip-path 1.8s cubic-bezier(.4,0,.2,1)}
-.lay.hangers{translate:0 -70%;transition:transform .5s,translate 1.6s cubic-bezier(.34,1.32,.5,1) .4s}
-.lay.meadow{clip-path:inset(100% 0 0 0);translate:0 4%;transition:transform .5s,clip-path 1.6s cubic-bezier(.3,0,.2,1) .2s,translate 1.6s ease .2s}
-body.revealed .lay.garland,body.revealed .lay.meadow{clip-path:inset(0 0 0 0)}
+.lay{will-change:transform}
+.lay img{position:absolute;left:0;width:100%;height:auto}
+.lay.garland img{top:0;transform-origin:50% 0;animation:breeze 7s ease-in-out infinite alternate}
+@keyframes breeze{from{transform:skewX(-1.4deg)}to{transform:skewX(1.4deg)}}
+.lay.meadow img{bottom:0}
+.lay.garland{translate:0 -24%;transition:transform .5s,translate 1.5s cubic-bezier(.25,.8,.3,1)}
+.lay.hangers{translate:0 -70%;transition:transform .5s,translate 1.5s cubic-bezier(.34,1.32,.5,1) .3s}
+.lay.meadow{translate:0 30%;transition:transform .5s,translate 1.4s cubic-bezier(.25,.8,.3,1) .15s}
 body.revealed .lay{translate:0 0}
-.invite.live .lay{transition:transform .08s linear,clip-path 2.6s,translate 2s}
+.invite.live .lay{transition:transform .08s linear,translate 1.5s}
+.hg{position:absolute;top:1.875%;left:calc(var(--x) - var(--w) / 2);width:var(--w);height:var(--h);transform-origin:50% 0;animation:swing var(--dur) ease-in-out var(--del) infinite alternate;will-change:transform}
+.hg::before{content:"";position:absolute;left:calc(50% - 1.5px);top:0;bottom:0;width:3px;background:linear-gradient(#5a1d14,#5a1d14) 50% 0/1px 100% no-repeat,radial-gradient(circle,#5a1d14 45%,transparent 55%) 0 0/3px 3.6px repeat-y}
+.hg img{left:0;bottom:0;width:100%;transform:translateY(51%);filter:drop-shadow(0 2px 2px rgba(58,26,18,.25))}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 /* a soft light passes over the names now and then */
 .names .nm{background:linear-gradient(100deg,#c4161c 0 40%,#ff8a7a 48%,#ffd9a8 50%,#ff8a7a 52%,#c4161c 60% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .1em}
 body.revealed .names .nm{animation:shine 7s ease-in-out 4s infinite}
@@ -174,7 +182,7 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--silk);font-size:14px;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30}
 .toast.on{opacity:1}
 
-@media (prefers-reduced-motion:reduce){.cue .chev{animation:none}#doors.open .door{animation:none;transition:opacity .8s}.seal .knock .dot{animation:none}.bigxorai{animation:none}.rv{transform:none!important}.lay{translate:0 0!important;clip-path:none!important}.names .nm{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.cue .chev{animation:none}#doors.open .door{animation:none;transition:opacity .8s}.seal .knock .dot{animation:none}.bigxorai{animation:none}.rv{transform:none!important}.lay{translate:0 0!important}.hg,.lay.garland img{animation:none!important}.names .nm{animation:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -274,7 +282,7 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
   <div class="stage">
   <article class="invite" id="card" aria-label="Wedding reception invitation">
     <img class="lay bands" src="art/bands.svg" alt="" style="--z:3;--s:1.02">
-    <img class="lay garland" src="art/garland.svg" alt="" style="--z:14;--s:1.06">
+    <div class="lay garland" style="--z:14;--s:1.06"><img src="art/garland.webp" width="900" height="354" alt=""></div>
     <div class="txt">
       <img class="xorai rv" src="art/xorai.webp" width="460" height="484" alt="" style="--d:0">
       <div class="grp">
@@ -285,15 +293,15 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
       <div class="grp">
         <p class="save rv" style="--d:.8">Save the Date</p>
         <p class="date rv" style="--d:.9">Sunday, 31st January 2027</p>
-        <p class="sc rv" style="--d:1">Time · 2 PM to 10 PM</p>
+        <p class="sc rv" style="--d:1">Time · 3 PM to 10 PM</p>
       </div>
       <div class="grp rv" style="--d:1.15">
         <p class="sc">:: Venue ::</p>
         <p class="sc">Bimala Bibah Bhawan<br>Beltola Jayanagar Rd,<br>Khanapara, Guwahati</p>
       </div>
     </div>
-    <img class="lay hangers" src="art/hangers.svg" alt="" style="--z:22;--s:1.05">
-    <img class="lay meadow" src="art/meadow.svg" alt="" style="--z:18;--s:1.06">
+    <div class="lay hangers" style="--z:22;--s:1.05"><div class="hg" style="--x:11.11%;--h:22.50%;--w:11.56%;--dur:6.2s;--del:-1.5s"><img src="art/medal.webp" width="276" height="282" alt=""></div><div class="hg" style="--x:19.56%;--h:28.88%;--w:8.44%;--dur:5.1s;--del:-0.5s"><img src="art/medal.webp" width="276" height="282" alt=""></div><div class="hg" style="--x:10.22%;--h:46.38%;--w:17.78%;--dur:7.3s;--del:-2.9s"><img src="art/medal.webp" width="276" height="282" alt=""></div><div class="hg" style="--x:93.56%;--h:17.19%;--w:11.56%;--dur:6.7s;--del:-1.0s"><img src="art/medal.webp" width="276" height="282" alt=""></div><div class="hg" style="--x:84.89%;--h:28.88%;--w:8.44%;--dur:5.4s;--del:-0.4s"><img src="art/medal.webp" width="276" height="282" alt=""></div><div class="hg" style="--x:92.67%;--h:44.69%;--w:17.33%;--dur:7.9s;--del:-3.2s"><img src="art/medal.webp" width="276" height="282" alt=""></div></div>
+    <div class="lay meadow" style="--z:18;--s:1.06"><img src="art/meadow.webp" width="900" height="451" alt=""></div>
     <div class="glare" aria-hidden="true"></div>
   </article>
   </div>
@@ -355,11 +363,11 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
   const params = new URLSearchParams(location.search);
   const base = location.origin + location.pathname;
 
-  const START = Date.UTC(2027,0,31,8,30);   // 2 PM IST
+  const START = Date.UTC(2027,0,31,9,30);   // 3 PM IST
   const END   = Date.UTC(2027,0,31,16,30);  // 10 PM IST
   const TITLE = "Hriday & Rajreeni · Wedding Reception";
   const LOC   = "Bimala Bibah Bhawan, Beltola Jayanagar Rd, Jaya Nagar, Khanapara, Guwahati, Assam 781022";
-  const DESC  = "Please join us to celebrate the beginning of our happily ever after.\n2 PM – 10 PM\nInvitation: " + base;
+  const DESC  = "Please join us to celebrate the beginning of our happily ever after.\n3 PM – 10 PM\nInvitation: " + base;
 
   /* Petals */
   const cv = $('petals'), cx = cv.getContext('2d');
@@ -379,11 +387,12 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
     cx.clearRect(0,0,W,H);
     const now = performance.now();
     if (now < endAt && petals.length < 34 && Math.random() < .25) petals.push(mk(false));
-    else if (now >= endAt && petals.length < 7 && Math.random() < .02) petals.push(mk(false));
     petals.forEach(p => { if (p.vy < 1.4) p.vy += .06; p.vx += (tiltX*.02 - p.vx*.02); p.x += p.vx + Math.sin(p.a)*.4; p.y += p.vy; p.a += p.va; petal(p); });
     petals = petals.filter(p => p.y < H + 30 && p.x > -40 && p.x < W + 40);
-    requestAnimationFrame(frame);
+    if (petals.length || now < endAt) requestAnimationFrame(frame); else { running = false; cx.clearRect(0,0,W,H); }
   }
+  // a few petals keep drifting down after the opening shower
+  const trickle = () => { if (reduce || document.hidden || petals.length > 5) return; petals.push(mk(false)); if (!running) { running = true; requestAnimationFrame(frame); } };
   function shower(ms, burst){
     if (reduce) return;
     endAt = Math.max(endAt, performance.now() + ms);
@@ -399,7 +408,8 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
     if (doors.classList.contains('open')) return;
     doors.classList.add('open');
     document.body.classList.remove('locked');
-    shower(9000, true);
+    shower(6000, true);
+    setTimeout(() => setInterval(trickle, 1400), 6000);
     setTimeout(() => document.body.classList.add('revealed'), reduce ? 300 : 700);
     if (window.armCue) window.armCue();
     setTimeout(() => doors.classList.add('gone'), reduce ? 900 : 2400);
@@ -408,7 +418,7 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
   if (params.has('open')) openDoors();
 
   /* Calendar links */
-  const g = new URLSearchParams({action:"TEMPLATE", text:TITLE, dates:"20270131T083000Z/20270131T163000Z", location:LOC, details:DESC, ctz:"Asia/Kolkata"});
+  const g = new URLSearchParams({action:"TEMPLATE", text:TITLE, dates:"20270131T093000Z/20270131T163000Z", location:LOC, details:DESC, ctz:"Asia/Kolkata"});
   $('b-google').href = "https://calendar.google.com/calendar/render?" + g;
   const ua = navigator.userAgent;
   const os = /Android/.test(ua) ? 'android' : /iPhone|iPad|iPod|Macintosh/.test(ua) ? 'ios' : null;

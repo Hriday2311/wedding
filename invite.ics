@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:reception-20270131@hriday-rajreeni
-DTSTAMP:20261207T000000Z
-SEQUENCE:1
-DTSTART:20270131T083000Z
+DTSTAMP:20261208T000000Z
+SEQUENCE:2
+DTSTART:20270131T093000Z
 DTEND:20270131T163000Z
 SUMMARY:Hriday & Rajreeni · Wedding Reception
 LOCATION:Bimala Bibah Bhawan\, Beltola Jayanagar Rd\, Jaya Nagar\, Khanapara\, Guwahati\, Assam 781022
-DESCRIPTION:Please join us to celebrate the beginning of our happily ever after.\n2 PM – 10 PM IST\nDirections: https://www.google.com/maps?geocode=KbHncGMzX1o3MeN20cL7RCgx&daddr=Bimala+Bibah+Bhawan,+Beltola+Jayanagar+Rd,+Jaya+Nagar,+Khanapara,+Guwahati,+Assam+781022
+DESCRIPTION:Please join us to celebrate the beginning of our happily ever after.\n3 PM – 10 PM IST\nDirections: https://www.google.com/maps?geocode=KbHncGMzX1o3MeN20cL7RCgx&daddr=Bimala+Bibah+Bhawan,+Beltola+Jayanagar+Rd,+Jaya+Nagar,+Khanapara,+Guwahati,+Assam+781022
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 BEGIN:VALARM
@@ -21,8 +21,8 @@ TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Today: Hriday & Rajreeni's reception\, 2 PM at Bimala Bibah Bhawan
-TRIGGER:-PT5H
+DESCRIPTION:Today: Hriday & Rajreeni's reception\, 3 PM at Bimala Bibah Bhawan
+TRIGGER:-PT6H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
