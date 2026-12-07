@@ -6,11 +6,11 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:reception-20270131@hriday-rajreeni
 DTSTAMP:20261208T000000Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART:20270131T093000Z
 DTEND:20270131T163000Z
 SUMMARY:Hriday & Rajreeni · Wedding Reception
-LOCATION:Bimala Bibah Bhawan\, Beltola Jayanagar Rd\, Jaya Nagar\, Khanapara\, Guwahati\, Assam 781022
+LOCATION:Bimala Bibah Bhawan\, Beltola Jayanagar Rd\, Jaya Nagar\, Guwahati\, Assam 781022
 DESCRIPTION:Please join us to celebrate the beginning of our happily ever after.\n3 PM – 10 PM IST\nDirections: https://www.google.com/maps?geocode=KbHncGMzX1o3MeN20cL7RCgx&daddr=Bimala+Bibah+Bhawan,+Beltola+Jayanagar+Rd,+Jaya+Nagar,+Khanapara,+Guwahati,+Assam+781022
 STATUS:CONFIRMED
 TRANSP:OPAQUE
