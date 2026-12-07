@@ -163,10 +163,18 @@ footer{text-align:center;display:flex;flex-direction:column;gap:6px}
 footer .sig{font:400 34px/1 var(--f-script)}
 footer p{margin:0;font-size:13px;color:var(--ink-soft)}
 
+.cue{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:10px;
+  background:var(--ink);color:var(--silk);border:0;border-radius:99px;padding:13px 20px 13px 18px;font:700 13px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap;
+  box-shadow:0 12px 26px -10px rgba(69,32,26,.75);opacity:0;transform:translate(-50%,20px);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.cue.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.cue svg{flex:none}
+.cue .chev{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.cue:focus-visible{outline:2px solid var(--gamosa);outline-offset:3px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--silk);font-size:14px;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30}
 .toast.on{opacity:1}
 
-@media (prefers-reduced-motion:reduce){#doors.open .door{animation:none;transition:opacity .8s}.seal .knock .dot{animation:none}.bigxorai{animation:none}.rv{transform:none!important}.lay{translate:0 0!important;clip-path:none!important}.names .nm{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.cue .chev{animation:none}#doors.open .door{animation:none;transition:opacity .8s}.seal .knock .dot{animation:none}.bigxorai{animation:none}.rv{transform:none!important}.lay{translate:0 0!important;clip-path:none!important}.names .nm{animation:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -303,7 +311,7 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
     <p class="note" id="countNote" hidden></p>
   </section>
 
-  <section aria-labelledby="h-save">
+  <section aria-labelledby="h-save" id="save">
     <h2 id="h-save">Save the date</h2>
     <div class="btns" id="calBtns">
       <a class="btn" id="b-ics" href="invite.ics" data-os="ios">
@@ -337,6 +345,7 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
   </footer>
 </main>
 
+<button class="cue" id="cue" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Save the date<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -392,6 +401,7 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
     document.body.classList.remove('locked');
     shower(9000, true);
     setTimeout(() => document.body.classList.add('revealed'), reduce ? 300 : 700);
+    if (window.armCue) window.armCue();
     setTimeout(() => doors.classList.add('gone'), reduce ? 900 : 2400);
   }
   $('openBtn').addEventListener('click', openDoors);
@@ -439,6 +449,21 @@ footer p{margin:0;font-size:13px;color:var(--ink-soft)}
     // phones: if the browser already shares tilt (Android), the gold follows it
     addEventListener('deviceorientation', e => { if (e.gamma == null || card.classList.contains('live')) return; card.style.setProperty('--px', (Math.max(-30, Math.min(30, e.gamma)) / 60).toFixed(3)); if (e.beta != null) card.style.setProperty('--py', (Math.max(-30, Math.min(30, e.beta - 45)) / 60).toFixed(3)); });
   }
+
+  /* "Save the date" pill: shows once the card has landed, until the calendar buttons are on screen */
+  const cue = $('cue'), saveSec = $('save');
+  let cueReady = false;
+  const updateCue = () => {
+    if (!cueReady) return;
+    const r = saveSec.getBoundingClientRect();
+    cue.classList.toggle('on', r.top > innerHeight - 120);
+  };
+  addEventListener('scroll', updateCue, {passive: true});
+  addEventListener('resize', updateCue);
+  cue.addEventListener('click', () => {
+    saveSec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  });
+  window.armCue = () => setTimeout(() => { cueReady = true; updateCue(); }, reduce ? 800 : 3200);
 
   /* Double-tap the card for a handful of petals */
   let lastTap = 0;
